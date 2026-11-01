@@ -55,6 +55,7 @@ enum custom_keycodes
 tap_dance_action_t tap_dance_actions[] = {
   [TD_TGLL_4] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, td_tgll_4_finished  , NULL), // Tap-dance index for layer 4 toggle
   [TD_PMONE ] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, td_pmone_finished   , NULL), // Tap-dance for private macro one
+  [TD_QKBOOT] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, td_qkboot_finished  , NULL), // Tap-dance for bootloader (triple tap)
 };
 
 // +--------------------+
@@ -118,7 +119,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 /* /_/    \_\_|  |_|  \___/ \_/\_/ |___/ */
   [_WM] = LAYOUT( // WordMon + Arrows
   /*  =           1           2           3           4           5           ---                 ---         6           7           8           9           0           ---       */
-      QK_BOOT,    KC_F1  ,    KC_F2  ,    KC_F3  ,    KC_F4  ,    KC_F5  ,    KC_NO  ,            KC_NO  ,    KC_F6  ,    KC_F7  ,    KC_F8  ,    KC_F9  ,    KC_F10 ,    KC_F11 ,
+      TD_BOOT,    KC_F1  ,    KC_F2  ,    KC_F3  ,    KC_F4  ,    KC_F5  ,    KC_NO  ,            KC_NO  ,    KC_F6  ,    KC_F7  ,    KC_F8  ,    KC_F9  ,    KC_F10 ,    KC_F11 ,
       KC_NO  ,    SA_UP  ,    SELWBK ,    CS_X   ,    SELWRD ,    KC_NO  ,    KC_NO  ,            KC_PGUP,    KC_HOME,    MINWIN ,    KC_UP  ,    MAXWIN ,    KC_NO  ,    KC_F12 ,
       CT_BSPC,    SA_DOWN,    S_LEFT ,    GC_Y   ,    S_RGHT ,    TD_PONE,    KC_NO  ,            KC_PGDN,    KC_END ,    KC_LEFT,    KC_DOWN,    KC_RGHT,    KC_NO  ,    KC_NO  ,
       L_SHFT ,    KC_NO  ,    CT_LEFT,    SELINE ,    CT_RGHT,    KC_NO  ,    /*XXXX*/            /*XXXX*/    KC_NO  ,    SALTAB ,    ALTAB  ,    KC_NO  ,    KC_NO  ,    R_SHFT ,

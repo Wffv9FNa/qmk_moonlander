@@ -74,3 +74,13 @@ void td_tgll_4_finished(tap_dance_state_t *state, void *user_data) {
             break;
     }
 }
+
+// +-------------------+
+// | TD_QKBOOT Handler |
+// +-------------------+
+// Sits next to F1 on _WM, so a stray single press must not drop into the bootloader
+void td_qkboot_finished(tap_dance_state_t *state, void *user_data) {
+    if (cur_dance(state) == TRIPLE_TAP) {
+        reset_keyboard();
+    }
+}

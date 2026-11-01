@@ -68,6 +68,7 @@
 // +----------------------+
 #define TD_L4TG  TD(TD_TGLL_4)            // TapDance Layer 4 Toggle
 #define TD_PONE  TD(TD_PMONE)             // TapDance private macro one
+#define TD_BOOT  TD(TD_QKBOOT)            // TapDance bootloader (triple tap)
 // +--------+
 // | Layers |
 // +--------+
