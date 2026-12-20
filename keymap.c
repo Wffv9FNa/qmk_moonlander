@@ -55,6 +55,7 @@ enum custom_keycodes
 tap_dance_action_t tap_dance_actions[] = {
   [TD_TGLL_4] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, td_tgll_4_finished  , NULL), // Tap-dance index for layer 4 toggle
   [TD_PMONE ] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, td_pmone_finished   , NULL), // Tap-dance for private macro one
+  [TD_PMTWO ] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, td_pmtwo_finished   , NULL), // Tap-dance for private macro two
   [TD_QKBOOT] = ACTION_TAP_DANCE_FN_ADVANCED(NULL, td_qkboot_finished  , NULL), // Tap-dance for bootloader (triple tap)
 };
 
@@ -122,7 +123,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
       TD_BOOT,    KC_F1  ,    KC_F2  ,    KC_F3  ,    KC_F4  ,    KC_F5  ,    KC_NO  ,            KC_NO  ,    KC_F6  ,    KC_F7  ,    KC_F8  ,    KC_F9  ,    KC_F10 ,    KC_F11 ,
       KC_NO  ,    SA_UP  ,    SELWBK ,    CS_X   ,    SELWRD ,    KC_NO  ,    KC_NO  ,            KC_PGUP,    KC_HOME,    MINWIN ,    KC_UP  ,    MAXWIN ,    KC_NO  ,    KC_F12 ,
       CT_BSPC,    SA_DOWN,    S_LEFT ,    GC_Y   ,    S_RGHT ,    TD_PONE,    KC_NO  ,            KC_PGDN,    KC_END ,    KC_LEFT,    KC_DOWN,    KC_RGHT,    KC_NO  ,    KC_NO  ,
-      L_SHFT ,    KC_NO  ,    CT_LEFT,    SELINE ,    CT_RGHT,    KC_NO  ,    /*XXXX*/            /*XXXX*/    KC_NO  ,    SALTAB ,    ALTAB  ,    KC_NO  ,    KC_NO  ,    R_SHFT ,
+      L_SHFT ,    KC_NO  ,    CT_LEFT,    SELINE ,    CT_RGHT,    TD_PTWO,    /*XXXX*/            /*XXXX*/    KC_NO  ,    SALTAB ,    ALTAB  ,    KC_NO  ,    KC_NO  ,    R_SHFT ,
       KC_NO  ,    KC_NO  ,    KC_NO  ,    KC_NO  ,    TT(_WM),    /*XXXX*/    KC_NO  ,            KC_NO  ,    /*XXXX*/    KC_NO  ,    KC_NO  ,    KC_NO  ,    KC_NO  ,    TT(_WM),
       /*XXXX*/    /*XXXX*/    /*XXXX*/    /*XXXX*/    KC_SPC ,    KC_MEH ,    KC_TAB ,            L_ALT  ,    KC_TAB ,    KC_ENT      /*XXXX*/    /*XXXX*/    /*XXXX*/    /*XXXX*/
 ),
@@ -232,6 +233,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 void td_pmone_finished(tap_dance_state_t *state, void *user_data) {
     if (state->count == 2 && !state->pressed) { // Double tap
         private_macro_one();
+    }
+}
+
+// Tap dance handler for private macro two
+void td_pmtwo_finished(tap_dance_state_t *state, void *user_data) {
+    if (state->count == 2 && !state->pressed) { // Double tap
+        private_macro_two();
     }
 }
 
